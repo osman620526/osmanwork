@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="card">
+    <div class="header">
+      <div class="badge">第 {{ index + 1 }} / {{ total }} 題</div>
+      <h1 class="h1">測驗</h1>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-wrap" role="alert">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('main.answer') }}" class="question-form">
+      <input type="hidden" name="session_id" value="{{ session_id }}" />
+
+      <div class="question-text">
+        {{ question.question }}
+      </div>
+
+      <div class="options" role="radiogroup" aria-label="選項">
+        {% for opt in question.options %}
+          {% set letter = opt.letter %}
+          <label class="option-card">
+            <input type="radio" name="answer" value="{{ letter }}" required />
+            <span class="option-letter">{{ letter }}</span>
+            <span class="option-text">{{ opt.text }}</span>
+          </label>
+        {% endfor %}
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">送出並下一題</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+

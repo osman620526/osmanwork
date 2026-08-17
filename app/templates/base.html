@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}HAM Radio Practice{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">HAM Radio Practice</div>
+      {% if session.get('session_id') %}
+        <div class="muted">Session: {{ session.get('session_id') }}</div>
+      {% endif %}
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+       <script>
+        // flash messages are rendered inside pages when needed
+      </script>
+    {% endif %}
+  {% endwith %}
+</body>
+</html>
+

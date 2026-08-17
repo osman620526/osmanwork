@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="card">
+    <div class="header">
+      <div class="badge">開始</div>
+      <h1 class="h1">HAM Radio Practice 測驗</h1>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-wrap" role="alert">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <p class="muted">
+      已隨機選取 <strong>{{ question_count or 0 }}</strong> 題。
+    </p>
+
+    {% if session_id %}
+      <p class="muted">工作階段 ID: {{ session_id }}</p>
+    {% endif %}
+
+    <div class="actions">
+      <a class="btn btn-primary" href="{{ url_for('main.exam') }}">進入測驗</a>
+    </div>
+
+    <div class="actions" style="justify-content:flex-start; margin-top:10px;">
+      <form method="POST" action="{{ url_for('main.clear_session') }}" style="margin:0;">
+        <button type="submit" class="btn btn-secondary">重新開始</button>
+      </form>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+

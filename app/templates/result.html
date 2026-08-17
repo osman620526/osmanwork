@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="card">
+    <div class="header">
+      <div class="badge">完成</div>
+      <h1 class="h1">你的測驗結果</h1>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-wrap" role="alert">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="summary">
+      <div class="stat">
+        <div class="stat-value text-success">{{ correct }}</div>
+        <div class="stat-label">正確</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value text-danger">{{ incorrect }}</div>
+        <div class="stat-label">錯誤</div>
+      </div>
+      <div class="stat stat-total">
+        <div class="stat-value">{{ total }}</div>
+        <div class="stat-label">總題數</div>
+      </div>
+    </div>
+
+    <div class="actions actions-col">
+      <a class="btn btn-secondary" href="{{ url_for('main.index') }}">重新開始</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
